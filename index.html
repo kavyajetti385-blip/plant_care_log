@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Care Log</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef7ef;
+            margin: 0;
+            padding: 20px;
+            color: #23402b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: #237a45;
+            color: white;
+            border-radius: 15px;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        .form-box, .plant-box {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #b9d3be;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #237a45;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #155c32;
+        }
+
+        .plant-card {
+            background: #f1f9f2;
+            border-left: 5px solid #237a45;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            background: #d94343;
+            margin-top: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #a82424;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🌱 Plant Care Log</h1>
+        <p>Take care of your plants every day!</p>
+    </header>
+
+    <div class="summary">
+        <h2>🌿 My Plant Dashboard</h2>
+        <h3>Total Plants: {{ total }}</h3>
+        <p>Keep your plants healthy and happy!</p>
+    </div>
+
+    <div class="form-box">
+        <h2>➕ Add New Plant</h2>
+
+        <form action="/add" method="POST">
+
+            <label>Plant Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter plant name"
+                required
+            >
+
+            <label>Last Watered Date</label>
+            <input
+                type="date"
+                name="water_date"
+                max="{{ today }}"
+                required
+            >
+
+            <label>Care Notes</label>
+            <textarea
+                name="notes"
+                placeholder="Enter plant care notes"
+                rows="3"
+            ></textarea>
+
+            <button type="submit">Add Plant</button>
+
+        </form>
+    </div>
+
+    <div class="plant-box">
+        <h2>🌻 My Plants</h2>
+
+        {% if plants %}
+
+            {% for plant in plants %}
+
+                <div class="plant-card">
+
+                    <h3>🌱 {{ plant.name }}</h3>
+
+                    <p>
+                        <strong>Last Watered:</strong>
+                        {{ plant.water_date }}
+                    </p>
+
+                    <p>
+                        <strong>Care Notes:</strong>
+                        {{ plant.notes or "No notes added" }}
+                    </p>
+
+                    <form
+                        action="{{ url_for('delete_plant', index=loop.index0) }}"
+                        method="POST"
+                    >
+                        <button class="delete-btn" type="submit">
+                            Delete Plant
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">
+                No plants added yet. Add your first plant!
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
